@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "last_tested": "2026-12-23",
+  "max_candidates": 5,
+  "keywords": [
+    "solo",
+    "solopreneur",
+    "one-person",
+    "freelance",
+    "freelancer",
+    "workflow",
+    "automation",
+    "automate",
+    "newsletter",
+    "no-code",
+    "nocode",
+    "ai agent",
+    "agent",
+    "inbox",
+    "repurpose",
+    "creator",
+    "small business",
+    "micro-saas",
+    "content",
+    "scheduling",
+    "zapier",
+    "make.com",
+    "buffer",
+    "notion",
+    "n8n"
+  ],
+  "sources": [
+    {
+      "id": "hn-algolia-automation",
+      "name": "Hacker News (Algolia API — Workflow/Automation/Newsletter)",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search_by_date?query=automation+workflow+newsletter&tags=story&hitsPerPage=25",
+      "enabled": true,
+      "notes": "Public unauthenticated JSON API; verified HTTP 200 on 2026-12-23"
+    },
+    {
+      "id": "devto-productivity",
+      "name": "Dev.to Public API (Productivity)",
+      "type": "devto_json",
+      "url": "https://dev.to/api/articles?tag=productivity&per_page=25",
+      "enabled": true,
+      "notes": "Public unauthenticated JSON API; verified HTTP 200 on 2026-12-23"
+    },
+    {
+      "id": "zapier-blog-rss",
+      "name": "Zapier Official Blog RSS",
+      "type": "rss",
+      "url": "https://zapier.com/blog/feeds/latest/",
+      "enabled": true,
+      "notes": "Official no-code automation blog RSS; verified HTTP 200 on 2026-12-23"
+    },
+    {
+      "id": "buffer-resources-rss",
+      "name": "Buffer Official Resources RSS",
+      "type": "rss",
+      "url": "https://buffer.com/resources/rss/",
+      "enabled": true,
+      "notes": "Official creator & social workflow RSS; verified HTTP 200 on 2026-12-23"
+    },
+    {
+      "id": "n8n-blog-rss",
+      "name": "n8n Official Blog RSS",
+      "type": "rss",
+      "url": "https://blog.n8n.io/rss/",
+      "enabled": true,
+      "notes": "Official workflow automation blog RSS; verified HTTP 200 on 2026-12-23"
+    },
+    {
+      "id": "make-blog-rss",
+      "name": "Make Official Blog RSS",
+      "type": "rss",
+      "url": "https://www.make.com/en/blog/rss.xml",
+      "enabled": false,
+      "notes": "Disabled on 2026-12-23: HTTP 403 Forbidden to automated RSS client"
+    },
+    {
+      "id": "kit-blog-rss",
+      "name": "Kit Official Blog RSS",
+      "type": "rss",
+      "url": "https://kit.com/resources/blog/rss.xml",
+      "enabled": false,
+      "notes": "Disabled on 2026-12-23: HTTP 403 Forbidden to automated RSS client"
+    }
+  ]
+}

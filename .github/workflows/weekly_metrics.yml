@@ -1,0 +1,54 @@
+name: Weekly Metrics Digest (Standby-Safe)
+
+on:
+  schedule:
+    # 01:30 UTC Monday = 09:30 Asia/Taipei (UTC+8) Monday
+    - cron: "30 1 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pull last 7 days read-only analytics (exits 0 silently if Secrets unset)
+        id: pull
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_SITE_TAG: ${{ secrets.CF_SITE_TAG }}
+          CF_HOST_FILTER: ${{ secrets.CF_HOST_FILTER }}
+        run: |
+          python3 scripts/pull_metrics.py \
+            --report-out /tmp/metrics_report.md \
+            --status-out /tmp/metrics_status.env
+          cat /tmp/metrics_status.env >> "$GITHUB_OUTPUT"
+
+      - name: Open or update metrics Issue only when real analytics data is available
+        if: steps.pull.outputs.has_data == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LABEL="metrics"
+          gh label create "$LABEL" --color "047857" --description "Weekly read-only traffic metrics summary" --force || true
+          TODAY=$(date -u +%Y-%m-%d)
+          EXISTING=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file /tmp/metrics_report.md
+          else
+            gh issue create \
+              --title "[Metrics] Weekly SoloFlow AI traffic summary ($TODAY)" \
+              --label "$LABEL" \
+              --body-file /tmp/metrics_report.md
+          fi

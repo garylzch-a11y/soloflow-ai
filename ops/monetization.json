@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "status": "inactive",
+  "owner_approval_required": true,
+  "disclosure_policy": {
+    "required_rel": "sponsored nofollow noopener noreferrer",
+    "zh_notice": "透明揭露：部分工具連結可能為聯盟推薦連結，不影響您的價格，亦不影響我們的免費額度與限制查證。",
+    "en_notice": "Disclosure: Some tool links may be affiliate links at no extra cost to you. Pricing verification and limitations remain independent."
+  },
+  "activation_thresholds": {
+    "stage_1_affiliate_and_kit_products": {
+      "active": false,
+      "min_bilingual_workflows": 15,
+      "min_monthly_unique_visitors": 1000,
+      "min_kit_subscribers": 200,
+      "eligible_options": [
+        "Kit Free plan digital products (starter templates / checklists)",
+        "Owner-approved official tool affiliate links with mandatory disclosure"
+      ]
+    },
+    "stage_2_newsletter_sponsorship": {
+      "active": false,
+      "min_monthly_unique_visitors": 5000,
+      "min_kit_subscribers": 1000,
+      "min_open_rate_pct": 35,
+      "eligible_options": [
+        "Single clearly labeled weekly newsletter sponsor slot"
+      ]
+    }
+  },
+  "approved_offers": []
+}
