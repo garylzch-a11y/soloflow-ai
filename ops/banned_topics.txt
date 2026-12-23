@@ -1,0 +1,9 @@
+# SoloFlow AI — 領域禁區單一詞庫（每行一詞，# 為註解）
+# 由 scripts/verify_site.py 與 scripts/collect_pain_points.py 共用讀取
+設備租賃
+融資租賃
+融資借貸
+美甲
+equipment leasing
+nail salon
+payday loan
