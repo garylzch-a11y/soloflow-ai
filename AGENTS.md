@@ -1,34 +1,24 @@
-# SoloFlow AI — 專案營運規則（AGENTS.md）
+# SoloFlow AI — 倒立信任金字塔運作規範（AGENTS.md）
 
-## 1. 專案定位
-- 網站名稱：SoloFlow AI（一人事業 AI 工作流實戰目錄）
-- 目標受眾：不會寫程式的一人公司、自由工作者、微電商與內容創作者。
-- 語系架構：雙語靜態網站（`/` 繁體中文 zh-Hant，`/en/` 英文 en），所有正式卡片同步產出雙語版本並加上 `hreflang` 對應。
-- 核心商業飛輪：高品質實用工作流目錄 → 自然 SEO／AEO 流量 → Kit 免費週報訂閱名單 → 未來銜接聯盟分潤、小額數位包與版位贊助。
+## 1. 定位與硬性邊界
+- **網站**：SoloFlow AI（一人事業 AI 工作流實戰目錄，`https://soloflow-ai.pages.dev`），純靜態雙語（`/` 繁體中文、`en/` 英文），Cloudflare Pages 輸出 `/`。
+- **隱私與安全**：本地 `git config --local user.email` 一律設為 `372554253+garylzch-a11y@users.noreply.github.com`；公開倉儲嚴禁寫入 API Key、密碼、真實信箱、訂戶名單或私密營運資料。
+- **領域禁區**：統一遵守 `ops/banned_topics.txt`（禁美甲、設備租賃、融資借貸等）並排除純工程師底層教學與空泛 50 提示詞清單；不得觸碰本倉儲以外的專案。
+- **保護核心資產**：不得破壞 `index.html`、`en/`、`assets/style.css`、`sitemap.xml` 及繁中頁 Kit 嵌入碼（`data-uid="86ac30884e"`）；價格與額度須查證官方頁並標記 `last_verified: YYYY-MM-DD`，查不到一律標「待確認／請以官方最新頁為準」。
 
-## 2. 嚴格邊界（Forbidden）
-- 禁止寫入純工程師向主題（例如底層程式框架、複雜 MCP 伺服器開發指南）。
-- 禁止產出空泛的「50 個萬用 ChatGPT 提示詞」清單文。
-- 禁止納入設備租賃、融資借貸或美甲相關題目。
-- 禁止未經查證編造工具免費額度、價格、數據、案例或成效；查不到確切數字時一律標示「待確認／請以官方最新頁為準」並暫緩發布。
-- 禁止將任何 API Key、帳號密碼、個人信箱或私有資訊寫入公開 GitHub 倉儲。
-- 禁止自動對外寄發電子報、自動在社群平台發文、或未經老闆核准就將草稿合併至正式生產分支（`main`）。
+## 2. 必過驗證（第 2 層確定性規則＋第 3 層真瀏覽器）
+每次新增頁面或修改樣式，送審前皆須跑過：
+1. `python3 scripts/verify_site.py`（隱私、禁詞、Kit、雙語配對、SEO、6 區塊、JSON-LD、站內連結）
+2. `python3 scripts/check_codebase_rules.py`（禁 HTML 行內 `style`、禁 CSS `!important`、禁未白名單逃生註解、禁繁中 `.hero h1` 窄 `ch` 鎖寬、確保表格／程式碼 375px 防溢出與 Kit 完整）
+3. `python3 scripts/verify_browser.py`（依 `ops/feature_map.md` 以真實 Chromium 執行 `getComputedStyle` 計算 WCAG 對比度：內文 `>= 4.5:1`、大標 `>= 3.0:1`，確認 `1280x800` 與 `375x812` 無橫向溢出 `scrollWidth <= clientWidth`，並輸出全頁截圖至 `/tmp/` 或 CI artifact，絕不將截圖提交進網站根目錄）
 
-## 3. 工作流卡片品質門檻（缺一不可）
-每篇新增或更新的工作流必須包含 6 大區塊：
-1. 解決痛點與估計省時（寫出實際適用情境，避免誇大）
-2. 工具清單與 2026 費用拆解（列明免費額度、關鍵限制與查證日期）
-3. 白話操作步驟（3～6 步）
-4. 常見踩雷與風險提醒（至少 2 點）
-5. 可直接複製的流程規格／啟動指令
-6. 原始公開來源連結（Reddit / X / GitHub / 官方文件等）與 `last_verified` 日期
+## 3. 協作與上線運作模式（第 4 層最小閘門）
+1. **發現問題或變更提案**：開獨立分支，整理**白話編號提報單**並附上真瀏覽器實測數據／截圖證據與 PR 連結（等 `ci_verify.yml` 綠燈，**暫不合併 `main`**）。
+2. **等待拍板**：未獲老闆明確回覆「**同意**」，嚴禁合併 `main`、對外發送電子報或啟用收款／聯盟連結。
+3. **獲「同意」後閉環執行**：由 Agent 自行完成修改、重跑第 2／3 層驗證、等 CI 綠燈、合併 `main`、刪除暫存分支、更新 `ops/changelog.md`，並以真瀏覽器／`scripts/check_live_site.py` 確認正式站 `https://soloflow-ai.pages.dev` 生效。
 
-## 4. 技術與 SEO / AEO 規範
-- 純靜態輸出（HTML / CSS / JS），部署至 Cloudflare Pages（透過 GitHub 整合自動部署）。
-- 每次新增頁面同步更新 `sitemap.xml` 與分類索引頁；頁面需含完整繁中／英文 Open Graph、`canonical`、`hreflang` 及 `FAQPage` / `HowTo` JSON-LD。
-- 聯盟連結若日後啟用，統一加上 `rel="sponsored nofollow"` 與明確揭露標籤。
-- 繁體中文一律使用台灣慣用商務與軟體詞彙，語氣務實、不誇大、不說教。
-
-## 5. 輸出與決策紀律
-- 每日任務只產出 1～2 篇高品質「待審草稿（Draft / Pull Request）」，寧缺勿濫。
-- 每份早報結尾固定提供 2 個具體可拍板的 **A / B 選項**（例如：選哪個題目發布、是否微調首頁分類順序、哪 2 組週報標題拿去 A/B 測試）。
+## 4. 維護與參考索引
+- 讀者核心路徑與驗收標準：`ops/feature_map.md`
+- 領域禁區單一詞庫：`ops/banned_topics.txt`
+- 變更紀錄：`ops/changelog.md`
+- 每日線上巡檢：`.github/workflows/daily_maintain.yml`（台北時間 08:30，唯讀＋異常才開 `auto-patrol` Issue）

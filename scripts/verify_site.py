@@ -26,14 +26,20 @@ REQUIRED_SECTIONS = {
     "sources",
 }
 
-BANNED_TOPICS = [
-    "設備租賃",
-    "融資租賃",
-    "融資借貸",
-    "美甲",
-    "equipment leasing",
-    "nail salon",
-]
+BANNED_TOPICS_FILE = REPO_ROOT / "ops" / "banned_topics.txt"
+
+
+def load_banned_topics() -> list[str]:
+    if not BANNED_TOPICS_FILE.exists():
+        return []
+    terms: list[str] = []
+    for raw_line in BANNED_TOPICS_FILE.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#"):
+            continue
+        terms.append(line)
+    return terms
+
 
 SECRET_PATTERNS = [
     ("OpenAI-style API key", re.compile(r"\bsk-[A-Za-z0-9_-]{20,}\b")),
@@ -58,6 +64,7 @@ ALLOWED_DEMO_EMAIL_DOMAINS = {
     "example.net",
     "yourdomain.com",
     "yourbrand.com",
+    "users.noreply.github.com",
 }
 
 PHONE_TW_RE = re.compile(r"(?<!\d)09\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)")
@@ -68,7 +75,7 @@ KIT_EN_TODO = "TODO: Replace with SoloFlow-en-Inline"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
-EXCLUDED_DIRS = {"drafts", "_templates", ".git", ".github", "scripts", "__pycache__"}
+EXCLUDED_DIRS = {"drafts", "_templates", ".git", ".github", "scripts", "ops", "__pycache__"}
 EXCLUDED_FILES = {"README.md", "AGENTS.md"}
 
 
@@ -251,14 +258,25 @@ def main() -> int:
         print("[FAIL] Repository | No published HTML pages found -> Fix: Generate site HTML files at root.")
         return 1
 
-    # 1. Check security & privacy across published static files (excluding drafts/, AGENTS.md, scripts/)
+    banned_topics = load_banned_topics()
+    if not banned_topics:
+        errors.append(
+            "[FAIL] ops/banned_topics.txt | Governance Missing | Missing or empty banned_topics.txt "
+            "-> Fix: Restore ops/banned_topics.txt with one banned topic per line."
+        )
+
+    # 1. Check security & privacy across published static & public governance files
     extra_static = [
         REPO_ROOT / "assets" / "style.css",
         REPO_ROOT / "assets" / "app.js",
         REPO_ROOT / "robots.txt",
         REPO_ROOT / "sitemap.xml",
         REPO_ROOT / "README.md",
+        REPO_ROOT / "AGENTS.md",
     ]
+    ops_dir = REPO_ROOT / "ops"
+    if ops_dir.is_dir():
+        extra_static.extend(sorted(p for p in ops_dir.rglob("*") if p.is_file()))
     for p in extra_static:
         if p.exists():
             check_security_and_privacy(p, p.read_text(encoding="utf-8"), errors)
@@ -316,8 +334,8 @@ def main() -> int:
         # Security & privacy
         check_security_and_privacy(page, raw, errors)
 
-        # Topic boundary
-        for term in BANNED_TOPICS:
+        # Topic boundary (loaded from ops/banned_topics.txt)
+        for term in banned_topics:
             if term.lower() in raw_lower:
                 errors.append(
                     f"[FAIL] {rel} | Topic Boundary | Found banned term '{term}' "

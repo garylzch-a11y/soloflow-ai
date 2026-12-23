@@ -5,5 +5,7 @@ Disallow: /AGENTS.md
 Disallow: /drafts/
 Disallow: /_templates/
 Disallow: /scripts/
+Disallow: /ops/
+Disallow: /.github/
 
 Sitemap: https://soloflow-ai.pages.dev/sitemap.xml
