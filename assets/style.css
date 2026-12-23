@@ -128,6 +128,7 @@ input:focus-visible {
 
 /* Container */
 .container {
+  box-sizing: border-box;
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
@@ -135,6 +136,7 @@ input:focus-visible {
 }
 
 .container-narrow {
+  box-sizing: border-box;
   width: 100%;
   max-width: var(--article-max);
   margin: 0 auto;
@@ -155,6 +157,8 @@ input:focus-visible {
 }
 
 .header-inner {
+  box-sizing: border-box;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -204,13 +208,14 @@ input:focus-visible {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .nav-link {
-  padding: 7px 11px;
+  padding: 7px 9px;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   color: var(--ink-700);
   white-space: nowrap;
@@ -342,22 +347,36 @@ input:focus-visible {
 
 .hero h1 {
   margin: 0 0 16px;
-  font-size: clamp(1.75rem, 3.6vw, 2.65rem);
-  line-height: 1.22;
+  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+  line-height: 1.24;
   letter-spacing: -0.025em;
   color: var(--navy-900);
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+html[lang="en"] .hero h1 {
   max-width: 24ch;
+}
+
+.hero-phrase {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .hero-lead {
   margin: 0 0 24px;
-  font-size: 1.06rem;
+  font-size: 1.05rem;
   color: var(--ink-700);
-  max-width: 64ch;
+  max-width: 48rem;
   line-height: 1.75;
+  text-wrap: pretty;
 }
 
 .hero-metrics {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 24px;
@@ -401,30 +420,25 @@ input:focus-visible {
 }
 
 .subscribe-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 28px 30px;
   box-shadow: var(--shadow-sm);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 24px;
   align-items: center;
 }
 
-.subscribe-card-dark {
-  background: var(--navy-900);
-  border-color: var(--navy-800);
-  color: #ffffff;
-}
-
-.subscribe-card-dark h2,
-.subscribe-card-dark h3 {
-  color: #ffffff;
-}
-
-.subscribe-card-dark p {
-  color: #cbd5e1;
+.subscribe-copy {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .subscribe-copy h2,
@@ -434,6 +448,7 @@ input:focus-visible {
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--navy-900);
+  text-wrap: balance;
 }
 
 .subscribe-copy p {
@@ -443,15 +458,70 @@ input:focus-visible {
   line-height: 1.65;
 }
 
-.kit-embed-slot {
-  min-width: 0;
-  width: 100%;
+/* High-contrast dark navy variant (placed after .subscribe-copy to override cleanly) */
+.subscribe-card-dark {
+  background: var(--navy-900);
+  border-color: var(--navy-800);
+  color: #ffffff;
 }
 
+.subscribe-card-dark h2,
+.subscribe-card-dark h3,
+.subscribe-card-dark .subscribe-copy h2,
+.subscribe-card-dark .subscribe-copy h3 {
+  color: #ffffff;
+}
+
+.subscribe-card-dark p,
+.subscribe-card-dark .subscribe-copy p {
+  color: #e2e8f0;
+}
+
+.kit-embed-slot {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Crisp white inner card inside dark subscribe card so Kit inputs, CTA, and black badge stay high-contrast */
+.subscribe-card-dark .kit-embed-slot {
+  background: #ffffff;
+  color: var(--ink-900);
+  border-radius: 12px;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 16px rgba(9, 27, 45, 0.24);
+}
+
+.kit-embed-slot > *,
 .kit-embed-slot form,
-.kit-embed-slot .formkit-form {
+.kit-embed-slot .formkit-form,
+.kit-embed-slot .formkit-form[data-uid],
+.kit-embed-slot .seva-form,
+.kit-embed-slot iframe {
+  box-sizing: border-box !important;
+  width: 100% !important;
   max-width: 100% !important;
-  margin: 0 !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.kit-embed-slot .formkit-fields {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+.kit-embed-slot .formkit-field,
+.kit-embed-slot .formkit-submit {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
 }
 
 .en-digest-notice {
@@ -464,13 +534,14 @@ input:focus-visible {
 }
 
 .subscribe-card-dark .en-digest-notice {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #f8fafc;
+  background: var(--navy-50);
+  border-color: var(--navy-700);
+  color: var(--navy-900);
 }
 
 .subscribe-card-dark .en-digest-notice a {
-  color: #7dd3fc;
+  color: var(--accent);
+  font-weight: 600;
   text-decoration: underline;
 }
 
@@ -504,6 +575,9 @@ input:focus-visible {
 }
 
 .controls-bar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -604,6 +678,9 @@ input:focus-visible {
    Workflow Cards & Category Cards
    ========================================================================== */
 .card-grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 20px;
@@ -728,17 +805,23 @@ input:focus-visible {
 
 /* Category Overview Strip */
 .category-grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-top: 12px;
 }
 
 .category-tile {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 18px 18px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -762,6 +845,7 @@ input:focus-visible {
   font-size: 0.85rem;
   color: var(--ink-600);
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .category-count {
@@ -787,6 +871,7 @@ input:focus-visible {
   line-height: 1.28;
   letter-spacing: -0.02em;
   color: var(--navy-900);
+  text-wrap: balance;
 }
 
 .workflow-summary {
@@ -808,6 +893,9 @@ input:focus-visible {
 }
 
 .wf-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -875,7 +963,9 @@ input:focus-visible {
 
 /* Cost Table (Mobile safe horizontal scroll inside wrapper only) */
 .table-wrap {
+  box-sizing: border-box;
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin: 14px 0;
@@ -991,7 +1081,16 @@ input:focus-visible {
 }
 
 /* Blueprint Copy Block */
+pre,
+code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .blueprint-box {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   border: 1px solid var(--navy-800);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -1047,6 +1146,8 @@ input:focus-visible {
 }
 
 .blueprint-pre {
+  box-sizing: border-box;
+  max-width: 100%;
   margin: 0;
   padding: 16px 18px;
   overflow-x: auto;
@@ -1055,6 +1156,7 @@ input:focus-visible {
   font-size: 0.84rem;
   line-height: 1.65;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -1118,6 +1220,9 @@ input:focus-visible {
 }
 
 .footer-grid {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: 28px;
@@ -1181,6 +1286,12 @@ input:focus-visible {
 /* ==========================================================================
    Responsive Breakpoints (Verified down to 375px portrait with zero overflow)
    ========================================================================== */
+@media (max-width: 960px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 920px) {
   .desktop-nav {
     display: none;
@@ -1211,12 +1322,22 @@ input:focus-visible {
     padding: 36px 0 30px;
   }
 
-  .card-grid {
+  .card-grid,
+  .category-grid {
     grid-template-columns: 1fr;
+  }
+
+  .subscribe-card-dark .kit-embed-slot {
+    padding: 14px;
   }
 
   .wf-section {
     padding: 20px 16px;
+  }
+
+  .blueprint-pre {
+    padding: 14px 12px;
+    font-size: 0.8rem;
   }
 
   .step-list li {
