@@ -1,19 +1,17 @@
 # SoloFlow AI — 變更紀錄（Changelog）
 
-## 2026-12-23 — 改建為倒立信任金字塔（4 層內圈優先版，PR 待審）
-- **分支**：`chore/trust-pyramid-inner-loop`（從最新 `main` 開出，完全未更動 `index.html`、`en/`、`assets/style.css` 與 Kit 嵌入碼）
-- **清理中斷的 v3 半成品**：移除未完成的 `ops/slop_words.txt`、`ops/sources.json`、`ops/backlog.md`、`ops/experiments.md`、`ops/monetization.json`、`ops/playbooks/`（4 份空殼 SOP），並刪除未推送的本地分支 `chore/rebuild-trust-pyramid-v3`。
-- **第 2 層確定性檢查**：
-  - 更新 `scripts/verify_site.py` 統一讀取 `ops/banned_topics.txt`（單一禁詞來源）。
-  - 新增 `scripts/check_codebase_rules.py`（5 條確定性壞寫法檢查＋根因修正指引）。
-- **第 3 層真瀏覽器驗證與極簡巡檢**：
-  - 新增 `ops/feature_map.md`、`scripts/verify_browser.py`（Playwright 真瀏覽器 `getComputedStyle` WCAG 對比度＋`1280x800`/`375x812` 全頁截圖）與 `scripts/check_live_site.py`。
-  - 以最小權限 `.github/workflows/ci_verify.yml`（含截圖 artifact 上傳）取代舊版 `verify.yml`，新增極簡 `.github/workflows/daily_maintain.yml`（台北時間 08:30 巡檢，異常才開 `auto-patrol` Issue）。
-- **第 4 層極簡憲法**：精簡重寫 `AGENTS.md`，並於 `robots.txt` 排除 `/AGENTS.md`、`/scripts/`、`/ops/`、`/.github/`。
-- **既有 PR 狀態**：
-  - PR #1（`chore/add-agents-rules`）：已合併至 `main`（`8717f01`）。
-  - PR #2（`fix/hero-wrap-and-card-align`）：仍開啟（已被 PR #3 涵蓋取代）。
-  - PR #3（`fix/ui-contrast-and-layout`）：仍開啟待合併（深藍訂閱卡對比＋白底 Kit 盒＋4 欄對齊＋孤字斷行修正）。
+## 2026-12-23 — 雜草清理＋切換全嚴格硬門檻（PR #5）
+- **分支**：`chore/cleanup-tokens-and-strict-ci`
+- **第 1 層 Codebase 清理**：
+  - 於 `assets/style.css` 補齊深底文字 Design Tokens（`--on-dark-heading`、`--on-dark-body`、`--on-dark-muted`）與間距 Token（`--space-back-nav`）。
+  - 將全站 10 處 HTML 行內 `style="..."` 抽離為語意 class（`.directory-section-compact`、`.back-nav`）。
+  - 拔除 `assets/style.css` 全部 `!important`，改以高權重作用域選擇器（`body main .subscribe-card .kit-embed-slot .formkit-form[data-uid]`）約束 Kit 注入表單。
+  - 完整保留全站繁中頁官方 Kit 嵌入碼（`data-uid="86ac30884e"`）與繁中 `.hero h1` 無窄 `ch` 鎖寬設計。
+- **第 2／3 層正式切換全嚴格門檻**：移除 `.github/workflows/ci_verify.yml` 的 `--warn-existing` 與 `--warn-contrast`，`verify_site.py`、`check_codebase_rules.py` 與 Playwright `verify_browser.py` 全數以硬門檻把關。
+
+## 2026-12-23 — 合併 PR #4（倒立信任金字塔內圈版）與 PR #3（對比與排版修復）
+- 合併 PR #4（`fa31961`）：導入 `check_codebase_rules.py`、`verify_browser.py`、`check_live_site.py`、`ops/feature_map.md`、`ci_verify.yml`、`daily_maintain.yml` 與精簡版 `AGENTS.md`，並刪除舊分支。
+- 合併 PR #3（`02ad74a`）：修復深藍訂閱卡純白標題／淺灰白內文、白底圓角 Kit 內層卡、4 欄分類網格對齊、英文頁首切齊與孤字斷行；同步關閉已被取代的 PR #2 並刪除兩條舊分支。
 
 ## 2026-12-23 — 初版上線與 PR #1 合併
 - Commit `542ebff`：建置 SoloFlow AI 純靜態雙語網站（20 頁正式 HTML、5 條種子工作流、Kit 嵌入、SEO/AEO、`verify_site.py`）。
