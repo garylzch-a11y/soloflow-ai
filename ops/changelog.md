@@ -1,5 +1,11 @@
 # SoloFlow AI — 變更紀錄（Changelog）
 
+## 2026-12-23 — 接齊外圈唯讀觀測管線（觀察與提報模式，PR 待審）
+- **分支**：`feat/wire-outer-loop-pipes`（從 `main @ c9ebee2` 開出，完全維持 `ci_verify.yml` 全嚴格門檻與繁中 Kit `data-uid="86ac30884e"` 不變）
+- **每週公開痛點採集（只開 `pain-points` Issue）**：新增 `ops/sources.json`（5 個實測 HTTP 200 公開來源）、純標準庫 `scripts/collect_pain_points.py` 與 `.github/workflows/weekly_collect.yml`（每週一台北時間 09:00）。
+- **每週數據拉取待命管線（只開 `metrics` Issue）**：新增純標準庫 `scripts/pull_metrics.py`（未設 Secrets 時優雅待命 exit 0）與 `.github/workflows/weekly_metrics.yml`（每週一台北時間 09:30）。
+- **輕量營運與變現追蹤檔**：新增 `ops/backlog.md`、`ops/monetization.json`（預設全 inactive），並於 `AGENTS.md` 補 3 行外圈 Issue 指標。
+
 ## 2026-12-23 — 雜草清理＋切換全嚴格硬門檻（PR #5）
 - **分支**：`chore/cleanup-tokens-and-strict-ci`
 - **第 1 層 Codebase 清理**：

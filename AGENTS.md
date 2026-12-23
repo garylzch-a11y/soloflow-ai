@@ -17,8 +17,9 @@
 2. **等待拍板**：未獲老闆明確回覆「**同意**」，嚴禁合併 `main`、對外發送電子報或啟用收款／聯盟連結。
 3. **獲「同意」後閉環執行**：由 Agent 自行完成修改、重跑第 2／3 層驗證、等 CI 綠燈、合併 `main`、刪除暫存分支、更新 `ops/changelog.md`，並以真瀏覽器／`scripts/check_live_site.py` 確認正式站 `https://soloflow-ai.pages.dev` 生效。
 
-## 4. 維護與參考索引
-- 讀者核心路徑與驗收標準：`ops/feature_map.md`
-- 領域禁區單一詞庫：`ops/banned_topics.txt`
-- 變更紀錄：`ops/changelog.md`
-- 每日線上巡檢：`.github/workflows/daily_maintain.yml`（台北時間 08:30，唯讀＋異常才開 `auto-patrol` Issue）
+## 4. 維護、外圈排程與參考索引
+- 讀者核心路徑：`ops/feature_map.md`｜領域禁區：`ops/banned_topics.txt`｜變更紀錄：`ops/changelog.md`｜選題池：`ops/backlog.md`｜變現門檻（預設關閉）：`ops/monetization.json`
+- **外圈唯讀排程（只開 Issue，絕不直改 `main` 或發信）**：
+  - `auto-patrol`（每日 08:30 `daily_maintain.yml`）：異常時重現定位、開修復分支並附截圖與白話編號提報單等「同意」。
+  - `pain-points`（每週一 09:00 `weekly_collect.yml`）：按需挑題對照 `ops/backlog.md` 交白話編號選題提報單，獲「同意」再產出雙語草稿 PR。
+  - `metrics`（每週一 09:30 `weekly_metrics.yml`，未設 Secrets 時待命）：有數據時彙整摘要與 1 項小改動建議，交白話提報單等「同意」再動手。
