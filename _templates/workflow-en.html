@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} | SoloFlow AI Playbook Directory</title>
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="last-verified" content="YYYY-MM-DD">
+
+  <!-- Default domain: https://soloflow-ai.pages.dev (batch-replace if Cloudflare Pages assigns another subdomain) -->
+  <link rel="canonical" href="https://soloflow-ai.pages.dev/en/workflows/{{SLUG}}/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://soloflow-ai.pages.dev/workflows/{{SLUG}}/">
+  <link rel="alternate" hreflang="en" href="https://soloflow-ai.pages.dev/en/workflows/{{SLUG}}/">
+  <link rel="alternate" hreflang="x-default" href="https://soloflow-ai.pages.dev/workflows/{{SLUG}}/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SoloFlow AI">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="{{TITLE}} | SoloFlow AI">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="https://soloflow-ai.pages.dev/en/workflows/{{SLUG}}/">
+  <!-- Reserved for cover image: <meta property="og:image" content="https://soloflow-ai.pages.dev/assets/og-cover.png"> -->
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}} | SoloFlow AI">
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "{{TITLE}}",
+    "description": "{{META_DESCRIPTION}}",
+    "inLanguage": "en",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Step 1 Title",
+        "text": "Exact visible instruction matching Step 1 on the page."
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Visible FAQ Question 1?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Visible FAQ Answer 1 matching page text."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          SoloFlow AI
+          <span class="brand-sub">AI Workflow Directory for Solo Operators</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="/en/">All Workflows</a>
+        <a class="nav-link" href="/en/category/content-newsletter/">Content &amp; Newsletter</a>
+        <a class="nav-link" href="/en/category/video-social/">Video &amp; Social</a>
+        <a class="nav-link" href="/en/category/ops-admin/">Ops &amp; Admin</a>
+        <a class="nav-link" href="/en/category/web-research/">Web &amp; Research</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="Language switcher">
+          <a href="/workflows/{{SLUG}}/" lang="zh-Hant" hreflang="zh-Hant">繁中</a>
+          <span class="lang-current" aria-current="page">EN</span>
+        </div>
+        <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="Mobile navigation">
+      <ul class="mobile-nav-list">
+        <li><a href="/en/">All Workflows</a></li>
+        <li><a href="/en/category/content-newsletter/">Content &amp; Newsletter Automation</a></li>
+        <li><a href="/en/category/video-social/">Short Video &amp; Multi-Platform Social</a></li>
+        <li><a href="/en/category/ops-admin/">Inbox, Scheduling &amp; Admin Ops</a></li>
+        <li><a href="/en/category/web-research/">Zero-Cost Sites &amp; Research Monitors</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="workflow-header">
+      <div class="container-narrow">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/en/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/en/category/{{CATEGORY_SLUG}}/">{{CATEGORY_NAME}}</a>
+          <span aria-hidden="true">/</span>
+          <span>{{SHORT_TITLE}}</span>
+        </nav>
+        <h1>{{TITLE}}</h1>
+        <p class="workflow-summary">{{SUMMARY}}</p>
+        <div class="meta-strip">
+          <span class="badge badge-cat">{{CATEGORY_NAME}}</span>
+          <span class="badge badge-free">{{COST_BADGE}}</span>
+          <span class="badge badge-neutral">Est. Time Saved: {{TIME_SAVED}}</span>
+          <span class="badge badge-neutral">last_verified: YYYY-MM-DD</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="container-narrow">
+        <!-- Section 1: Pain Point, Audience & Estimated Time Saved -->
+        <section class="wf-section" data-section="pain-time">
+          <h2>1. Pain Point, Who It Fits &amp; Estimated Time Saved</h2>
+          <p>{{PAIN_DESCRIPTION}}</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <span class="info-label">Best For</span>
+              <div class="info-value">{{TARGET_AUDIENCE}}</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">Estimated Time Saved</span>
+              <div class="info-value">{{TIME_SAVED_DETAIL}}</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">Human Review Gate</span>
+              <div class="info-value">{{HUMAN_IN_THE_LOOP}}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Tool Stack & 2026 Cost Breakdown -->
+        <section class="wf-section" data-section="tools-cost">
+          <h2>2. Tool Stack &amp; 2026 Cost Breakdown</h2>
+          <p>Pricing and free-tier quotas below were verified against official pricing pages on YYYY-MM-DD. Regional or variable prices that cannot be confirmed directly are clearly marked as "To be confirmed — check official pricing page."</p>
+          <div class="table-wrap">
+            <table class="cost-table">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Role in Workflow</th>
+                  <th>Free Tier Allowance</th>
+                  <th>Paid Upgrade Reference (2026)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>{{TOOL_NAME}}</strong></td>
+                  <td>{{TOOL_ROLE}}</td>
+                  <td>{{FREE_TIER}}</td>
+                  <td>{{PAID_TIER}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="verified-note">Last verified: YYYY-MM-DD | Estimated starter monthly cost: {{MONTHLY_ESTIMATE}}</p>
+        </section>
+
+        <!-- Section 3: Plain-Language Steps -->
+        <section class="wf-section" data-section="steps">
+          <h2>3. Step-by-Step Setup (No Coding Required)</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-title">Step 1 Title</span>
+              Clear plain-language instructions for non-technical solo operators.
+            </li>
+          </ol>
+        </section>
+
+        <!-- Section 4: Common Pitfalls & Real Limits -->
+        <section class="wf-section" data-section="pitfalls">
+          <h2>4. Common Pitfalls &amp; Real Limits</h2>
+          <ul class="pitfall-list">
+            <li>
+              <strong>Limit 1 Title</strong>
+              Honest explanation of free-tier limits, approval requirements, or quality checks.
+            </li>
+            <li>
+              <strong>Limit 2 Title</strong>
+              Honest explanation of a second practical constraint.
+            </li>
+          </ul>
+        </section>
+
+        <!-- Section 5: Copy-Ready Workflow Blueprint -->
+        <section class="wf-section" data-section="blueprint">
+          <h2>5. Copy-Ready Workflow Spec &amp; Starter Blueprint</h2>
+          <p>Click "Copy Blueprint" to paste this starter specification into your notes or AI assistant and customize the bracketed fields.</p>
+          <div class="blueprint-box">
+            <div class="blueprint-bar">
+              <span>{{BLUEPRINT_TITLE}}</span>
+              <button class="copy-btn" type="button" data-copy-target="blueprint-code" data-label-default="Copy Blueprint" data-label-copied="Copied!">Copy Blueprint</button>
+            </div>
+            <pre id="blueprint-code" class="blueprint-pre">{{BLUEPRINT_CONTENT}}</pre>
+          </div>
+
+          <h3>Frequently Asked Questions</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>Visible FAQ Question 1?</h3>
+              <p>Visible FAQ Answer 1 matching page text.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 6: Official Reference Sources & Disclaimer -->
+        <section class="wf-section" data-section="sources">
+          <h2>6. Official Reference Sources &amp; Disclaimer</h2>
+          <ul class="source-list">
+            <li><a href="https://example.com" target="_blank" rel="noopener noreferrer">Official Pricing &amp; Docs Page</a></li>
+          </ul>
+          <div class="disclaimer-box">
+            Disclaimer: Tool pricing, free-tier quotas, and plan features were verified on YYYY-MM-DD from publicly available official pages. Vendors may change pricing or limits at any time—always confirm on the official pricing page before committing.
+          </div>
+        </section>
+
+        <!-- English Newsletter Placeholder (Batch-replaceable via TODO marker) -->
+        <section class="subscribe-card subscribe-card-dark" aria-label="English weekly digest notice">
+          <div class="subscribe-copy">
+            <h2>Weekly Digest: 3 No-Code AI Workflows for Solo Businesses</h2>
+            <p>Practical automations with verified tool costs, free-tier limits, and copy-ready templates—written for non-technical solo founders and creators.</p>
+          </div>
+          <div class="kit-embed-slot">
+            <!-- TODO: Replace with SoloFlow-en-Inline Kit JS embed code -->
+            <div class="en-digest-notice">
+              <strong>English weekly digest launching soon.</strong> We are finalizing the English newsletter edition. Bilingual readers can explore the Traditional Chinese edition on our <a href="/">zh-Hant homepage</a>.
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="/en/">SoloFlow AI</a>
+          <p>A practical, no-code AI workflow directory built for solo businesses, freelancers, micro-ecommerce owners, and independent creators—with verified 2026 tool costs and copy-ready blueprints.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Categories</h3>
+          <ul class="footer-links">
+            <li><a href="/en/category/content-newsletter/">Content &amp; Newsletter Automation</a></li>
+            <li><a href="/en/category/video-social/">Short Video &amp; Multi-Platform Social</a></li>
+            <li><a href="/en/category/ops-admin/">Inbox, Scheduling &amp; Admin Ops</a></li>
+            <li><a href="/en/category/web-research/">Zero-Cost Sites &amp; Research Monitors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Language &amp; Resources</h3>
+          <ul class="footer-links">
+            <li><a href="/en/">English Directory</a></li>
+            <li><a href="/">繁體中文首頁</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SoloFlow AI. Practical AI workflows for one-person businesses.</span>
+        <span>Prices and quotas are subject to official vendor updates.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

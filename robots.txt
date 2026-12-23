@@ -1,0 +1,8 @@
+# Default domain: https://soloflow-ai.pages.dev
+User-agent: *
+Allow: /
+Disallow: /drafts/
+Disallow: /_templates/
+Disallow: /scripts/
+
+Sitemap: https://soloflow-ai.pages.dev/sitemap.xml

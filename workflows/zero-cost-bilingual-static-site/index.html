@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub 免費版＋Cloudflare Pages＋Kit 電子報，零固定成本架設雙語資源目錄站｜SoloFlow AI 一人事業 AI 工作流實戰目錄</title>
+  <meta name="description" content="不寫後端、不用付費主機！用 GitHub Free、Cloudflare Pages 與 Kit 嵌入表單零固定月費架設可自動更新與自動檢查的雙語目錄網站，含 2026 成本查證。">
+  <meta name="last-verified" content="2026-12-23">
+
+  <!-- Default domain: https://soloflow-ai.pages.dev (batch-replace across HTML, robots.txt & sitemap.xml if Cloudflare assigns another subdomain) -->
+  <link rel="canonical" href="https://soloflow-ai.pages.dev/workflows/zero-cost-bilingual-static-site/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://soloflow-ai.pages.dev/workflows/zero-cost-bilingual-static-site/">
+  <link rel="alternate" hreflang="en" href="https://soloflow-ai.pages.dev/en/workflows/zero-cost-bilingual-static-site/">
+  <link rel="alternate" hreflang="x-default" href="https://soloflow-ai.pages.dev/workflows/zero-cost-bilingual-static-site/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SoloFlow AI">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="GitHub 免費版＋Cloudflare Pages＋Kit 電子報，零固定成本架設雙語資源目錄站｜SoloFlow AI 一人事業 AI 工作流實戰目錄">
+  <meta property="og:description" content="不寫後端、不用付費主機！用 GitHub Free、Cloudflare Pages 與 Kit 嵌入表單零固定月費架設可自動更新與自動檢查的雙語目錄網站，含 2026 成本查證。">
+  <meta property="og:url" content="https://soloflow-ai.pages.dev/workflows/zero-cost-bilingual-static-site/">
+  <!-- Reserved for cover image: <meta property="og:image" content="https://soloflow-ai.pages.dev/assets/og-cover.png"> -->
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GitHub 免費版＋Cloudflare Pages＋Kit 電子報，零固定成本架設雙語資源目錄站｜SoloFlow AI 一人事業 AI 工作流實戰目錄">
+  <meta name="twitter:description" content="不寫後端、不用付費主機！用 GitHub Free、Cloudflare Pages 與 Kit 嵌入表單零固定月費架設可自動更新與自動檢查的雙語目錄網站，含 2026 成本查證。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "GitHub 免費版＋Cloudflare Pages＋Kit 電子報，零固定成本架設雙語資源目錄站",
+    "description": "不寫後端、不用付費主機！用 GitHub Free、Cloudflare Pages 與 Kit 嵌入表單零固定月費架設可自動更新與自動檢查的雙語目錄網站，含 2026 成本查證。",
+    "inLanguage": "zh-Hant",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "建立乾淨的雙語純靜態資料夾結構",
+        "text": "在 GitHub 建立一個公開倉儲，將繁體中文放在根目錄（/index.html、/workflows/<slug>/index.html），英文對應放在 /en/，所有頁面共用 /assets/style.css 與極簡 /assets/app.js，並放上空白的 /.nojekyll 檔。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "零設定連接 Cloudflare Pages 自動上線",
+        "text": "登入 Cloudflare 後台，依序點選 Workers & Pages → Pages → Connect to Git，選定你的 GitHub 倉儲。因為沒有複雜前端框架，Build command 留空、Output directory 填 /，按下部署即可取得免費 HTTPS 網址。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "嵌入 Kit 官方電子報表單接住自然流量",
+        "text": "在 Kit 建立一個 Inline 訂閱表單，複製官方 <script async data-uid=\"...\"> 嵌入碼貼進網站訂閱區塊。因為表單直接由 Kit 託管，網站完全不需要自己架資料庫就能累積名單。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "建立固定範本與自動化檢查護欄",
+        "text": "把標準頁面結構存成 /_templates/ 範本，再搭配 Python 內建標準函式庫寫成的驗證腳本與 GitHub Actions，每次新增頁面都自動檢查斷鏈、雙語配對、SEO 標籤與是否誤露私密資訊。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "建立「草稿 → 自動檢查 → 推送發布」的日常更新節奏",
+        "text": "未來每週新增工作流卡片時，直接複製範本填寫內容、補上 sitemap.xml 與分類卡片，推送到 GitHub 後確認綠燈通過，約 30 秒內全球訪客就能看到最新頁面。"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "zh-Hant",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "完全不懂前端框架或 npm，真的能維護這個網站嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以。正因為不採用需要編譯的複雜框架，整個網站就是乾淨的 HTML、CSS 與極簡 JS，你可以直接複製範本改字，靠免費的 GitHub Actions 自動檢查避免改壞連結或格式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Cloudflare Pages 免費方案有流量或頻寬費用嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依 2026-12-23 查證 Cloudflare Pages 官方文件，靜態資源託管於 Cloudflare 全球網路且不另收傳統雲端頻寬費；免費方案限制主要在於每月 500 次建置、單站 20,000 檔案與單檔 25 MiB 上限。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "未來如果想綁定自己的 .com 網域，需要重做網站嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不需要。直接在 Cloudflare Pages 專案的 Custom Domains 新增網域，再把網站內的預設網址批次替換成你的專屬網域即可，所有文章結構與 SEO 都能無縫延續。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          SoloFlow AI
+          <span class="brand-sub">一人事業 AI 工作流實戰目錄</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主導覽列">
+        <a class="nav-link" href="/">全部工作流</a>
+        <a class="nav-link" href="/category/content-newsletter/">內容與電子報</a>
+        <a class="nav-link" href="/category/video-social/">短影音與社群</a>
+        <a class="nav-link" href="/category/ops-admin/">客服與行政</a>
+        <a class="nav-link is-active" href="/category/web-research/">網站與監控</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="語系切換">
+          <span class="lang-current" aria-current="page">繁中</span>
+          <a href="/en/workflows/zero-cost-bilingual-static-site/" lang="en" hreflang="en">EN</a>
+        </div>
+        <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="行動版選單">
+      <ul class="mobile-nav-list">
+        <li><a class="" href="/">全部工作流</a></li>
+        <li><a class="" href="/category/content-newsletter/">內容與電子報自動化</a></li>
+        <li><a class="" href="/category/video-social/">社群短影音與多平台分發</a></li>
+        <li><a class="" href="/category/ops-admin/">客服信件、預約與行政省時</a></li>
+        <li><a class="is-active" href="/category/web-research/">零成本個人網站與研究監控</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="workflow-header">
+      <div class="container-narrow">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="/">首頁</a>
+          <span aria-hidden="true">/</span>
+          <a href="/category/web-research/">零成本個人網站與研究監控</a>
+          <span aria-hidden="true">/</span>
+          <span>零成本雙語靜態資源目錄站</span>
+        </nav>
+        <h1>GitHub 免費版＋Cloudflare Pages＋Kit 電子報，零固定成本架設雙語資源目錄站</h1>
+        <p class="workflow-summary">純 HTML/CSS/極簡 JS 搭配 GitHub 公開倉儲、Cloudflare Pages 零設定自動部署與 Kit 內嵌表單，打造長期 $0 月費且具自動驗證機制的雙語目錄站。</p>
+        <div class="meta-strip">
+          <span class="badge badge-cat">零成本個人網站與研究監控</span>
+          <span class="badge badge-free">長期固定月費 $0</span>
+          <span class="badge badge-neutral">估計省時：每月省去維護與部署時間</span>
+          <span class="badge badge-neutral">last_verified: 2026-12-23</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="container-narrow">
+        <section class="wf-section" data-section="pain-time">
+          <h2>1. 解決痛點、適合對象與估計省時</h2>
+          <p>許多一人事業經營者想架設品牌資源庫、工具目錄或服務介紹站，卻被每月主機費、外掛訂閱、系統更新與資安漏洞搞得焦頭爛額。其實只要資料以文章、卡片與表單為主，使用純靜態 HTML 搭配 GitHub 與 Cloudflare Pages，就能零月費享有全球 CDN 速度與自動部署。</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <span class="info-label">適合對象</span>
+              <div class="info-value">一人事業主、知識創作者、獨立顧問、想低成本建立長期 SEO 與電子報名單入口的非工程師</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">估計省時區間</span>
+              <div class="info-value">首次上線約 1～2 小時；之後每新增 1 篇雙語內容套用範本約 20～40 分鐘，且省去每月主機／外掛維護時間</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">人工把關重點</span>
+              <div class="info-value">新頁面先放 /drafts/ 並由 GitHub Actions 自動檢查腳本驗證斷鏈、隱私與雙語配對，確認全數通過後再合併發布。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wf-section" data-section="tools-cost">
+          <h2>2. 工具清單與 2026 成本拆解表</h2>
+          <p>以下費用與免費額度依各工具官方定價頁查證（查證日期：2026-12-23）；無法直接確認之區域價格或浮動額度皆明確標註「待確認／請以官方最新頁為準」。</p>
+          <div class="table-wrap">
+            <table class="cost-table">
+              <thead>
+                <tr>
+                  <th>工具名稱</th>
+                  <th>在流程中的角色</th>
+                  <th>免費方案額度</th>
+                  <th>進階付費參考（2026）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>GitHub Free</strong></td>
+                  <td>存放網站原始檔、版本紀錄與自動品質檢查（GitHub Actions）</td>
+                  <td>Free $0/月：公開倉儲使用標準 GitHub-hosted runners 執行 Actions 完全免費；私有倉儲每月內含 $12 USD 運算額度與 500 MB artifact 空間</td>
+                  <td>GitHub Pro / Team 等進階方案（本流程公開靜態站完全不需升級）</td>
+                </tr>
+                <tr>
+                  <td><strong>Cloudflare Pages</strong></td>
+                  <td>連接 GitHub 自動部署網站、免費 HTTPS 與全球 CDN 加速</td>
+                  <td>Free $0/月：每月 500 次建置（同時 1 個）、單站最多 20,000 個靜態檔案、單檔上限 25 MiB、每專案最多 100 個自訂網域，靜態流量不另收頻寬費</td>
+                  <td>Pro／Business 方案（僅大型高頻建置團隊需要；詳細方案請以官方最新頁為準）</td>
+                </tr>
+                <tr>
+                  <td><strong>Kit</strong></td>
+                  <td>零後端嵌入電子報訂閱表單與管理名單</td>
+                  <td>Free $0/月：最多 10,000 位訂閱者、無限表單與到達頁、無限次群發電子報</td>
+                  <td>Creator（1,000 訂閱者級距）：月繳 $33/月或年繳 $390/年</td>
+                </tr>
+                <tr>
+                  <td><strong>自訂網域（選用）</strong></td>
+                  <td>取代預設 *.pages.dev 的專屬品牌網址</td>
+                  <td>使用 Cloudflare Pages 預設 *.pages.dev 網址為 $0/月</td>
+                  <td>自訂網域（如 .com）年費依註冊商與當年度報價而定，待確認／請以官方最新頁為準</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="verified-note">查證日期：2026-12-23｜起步固定月費估計：$0/月（使用 *.pages.dev 免費子網域＋GitHub 公開倉儲＋Kit 免費方案；若自購專屬網域僅負擔每年網域註冊費）</p>
+        </section>
+
+        <section class="wf-section" data-section="steps">
+          <h2>3. 白話操作步驟（免寫程式）</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-title">建立乾淨的雙語純靜態資料夾結構</span>
+              在 GitHub 建立一個公開倉儲，將繁體中文放在根目錄（/index.html、/workflows/&lt;slug&gt;/index.html），英文對應放在 /en/，所有頁面共用 /assets/style.css 與極簡 /assets/app.js，並放上空白的 /.nojekyll 檔。
+            </li>
+            <li>
+              <span class="step-title">零設定連接 Cloudflare Pages 自動上線</span>
+              登入 Cloudflare 後台，依序點選 Workers &amp; Pages → Pages → Connect to Git，選定你的 GitHub 倉儲。因為沒有複雜前端框架，Build command 留空、Output directory 填 /，按下部署即可取得免費 HTTPS 網址。
+            </li>
+            <li>
+              <span class="step-title">嵌入 Kit 官方電子報表單接住自然流量</span>
+              在 Kit 建立一個 Inline 訂閱表單，複製官方 &lt;script async data-uid=&quot;...&quot;&gt; 嵌入碼貼進網站訂閱區塊。因為表單直接由 Kit 託管，網站完全不需要自己架資料庫就能累積名單。
+            </li>
+            <li>
+              <span class="step-title">建立固定範本與自動化檢查護欄</span>
+              把標準頁面結構存成 /_templates/ 範本，再搭配 Python 內建標準函式庫寫成的驗證腳本與 GitHub Actions，每次新增頁面都自動檢查斷鏈、雙語配對、SEO 標籤與是否誤露私密資訊。
+            </li>
+            <li>
+              <span class="step-title">建立「草稿 → 自動檢查 → 推送發布」的日常更新節奏</span>
+              未來每週新增工作流卡片時，直接複製範本填寫內容、補上 sitemap.xml 與分類卡片，推送到 GitHub 後確認綠燈通過，約 30 秒內全球訪客就能看到最新頁面。
+            </li>
+          </ol>
+        </section>
+
+        <section class="wf-section" data-section="pitfalls">
+          <h2>4. 常見踩雷與真實限制</h2>
+          <ul class="pitfall-list">
+            <li>
+              <strong>Cloudflare Pages 免費方案有檔案數量與單檔大小上限</strong>
+              單一靜態站最多 20,000 個檔案、單檔上限 25 MiB、每月最多 500 次建置。切勿把未壓縮影片或大型下載檔直接塞進 GitHub 倉儲，影音與大檔請改放外部雲端並用連結引用。
+            </li>
+            <li>
+              <strong>靜態網站不可在前端檔案內放置任何私密 API Key</strong>
+              公開倉儲與靜態 HTML/JS 任何人按右鍵檢視原始碼都看得到，所有會員登入、表單收集或付費功能應交由 Kit 等第三方嵌入服務處理，並用自動檢查腳本把關零洩漏。
+            </li>
+            <li>
+              <strong>雙語網站若忘記同步 canonical 與 hreflang 會影響搜尋收錄</strong>
+              每次從範本複製新頁面時，最常見的失誤是忘記更新 &lt;link rel=&quot;canonical&quot;&gt;、雙向 hreflang 網址或忘記補進 sitemap.xml，因此強烈建議保留自動檢查腳本。
+            </li>
+          </ul>
+        </section>
+
+        <section class="wf-section" data-section="blueprint">
+          <h2>5. 可直接複製的流程規格／啟動範本</h2>
+          <p>點選右側「一鍵複製」即可貼入你的筆記、Make 模組或 AI 對話視窗，把中括號欄位換成自己的情境馬上啟用。</p>
+          <div class="blueprint-box">
+            <div class="blueprint-bar">
+              <span>Cloudflare Pages 零設定部署清單與雙語站目錄藍圖（一鍵複製）</span>
+              <button class="copy-btn" type="button" data-copy-target="blueprint-code" data-label-default="一鍵複製" data-label-copied="已複製！">一鍵複製</button>
+            </div>
+            <pre id="blueprint-code" class="blueprint-pre">【Cloudflare Pages 部署參數】
+- Git Provider: GitHub（選擇公開倉儲，例如 soloflow-ai）
+- Production branch: main
+- Framework preset: None
+- Build command: （留空）
+- Build output directory: /
+
+【標準雙語目錄結構】
+/
+├── index.html                        # 繁體中文首頁
+├── en/index.html                     # 英文首頁
+├── category/&lt;cat&gt;/index.html         # 繁中分類頁
+├── en/category/&lt;cat&gt;/index.html      # 英文分類頁
+├── workflows/&lt;slug&gt;/index.html       # 繁中詳情頁（含 6 大區塊 + JSON-LD）
+├── en/workflows/&lt;slug&gt;/index.html    # 英文詳情頁（與繁中一對一配對）
+├── assets/style.css                  # 全站共用樣式
+├── assets/app.js                     # 極簡篩選／搜尋／複製功能
+├── _templates/                       # 雙語新增範本
+├── drafts/                           # 待審草稿區（不納入正式索引）
+├── scripts/verify_site.py            # 零第三方套件自動檢查腳本
+├── .github/workflows/verify.yml      # 每次 Push / PR 自動驗證
+├── robots.txt &amp; sitemap.xml          # 搜尋引擎索引與 hreflang 對應
+└── .nojekyll
+
+【新增一篇雙語卡片 4 步檢查】
+1. 複製 _templates/workflow-zh.html 與 workflow-en.html 填入 6 大區塊與查證日期
+2. 在中英文首頁與對應分類頁補上卡片連結
+3. 更新 sitemap.xml 加入中英文網址與 xhtml:link hreflang
+4. 執行 python3 scripts/verify_site.py 確認全數 PASS 後推送上線</pre>
+          </div>
+
+          <h3>常見問題（FAQ）</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>完全不懂前端框架或 npm，真的能維護這個網站嗎？</h3>
+              <p>可以。正因為不採用需要編譯的複雜框架，整個網站就是乾淨的 HTML、CSS 與極簡 JS，你可以直接複製範本改字，靠免費的 GitHub Actions 自動檢查避免改壞連結或格式。</p>
+            </div>
+            <div class="faq-item">
+              <h3>Cloudflare Pages 免費方案有流量或頻寬費用嗎？</h3>
+              <p>依 2026-12-23 查證 Cloudflare Pages 官方文件，靜態資源託管於 Cloudflare 全球網路且不另收傳統雲端頻寬費；免費方案限制主要在於每月 500 次建置、單站 20,000 檔案與單檔 25 MiB 上限。</p>
+            </div>
+            <div class="faq-item">
+              <h3>未來如果想綁定自己的 .com 網域，需要重做網站嗎？</h3>
+              <p>不需要。直接在 Cloudflare Pages 專案的 Custom Domains 新增網域，再把網站內的預設網址批次替換成你的專屬網域即可，所有文章結構與 SEO 都能無縫延續。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wf-section" data-section="sources">
+          <h2>6. 原始公開參考來源與免責提醒</h2>
+          <ul class="source-list">
+            <li><a href="https://github.com/pricing" target="_blank" rel="noopener noreferrer">GitHub 官方定價與 Free 方案頁</a> — <span>https://github.com/pricing</span></li>
+            <li><a href="https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions" target="_blank" rel="noopener noreferrer">GitHub Docs：GitHub Actions 計費與公開倉儲免費說明</a> — <span>https://docs.github.com/billing/managing-billing-for-github-actions/about-billing-for-github-actions</span></li>
+            <li><a href="https://developers.cloudflare.com/pages/platform/limits/" target="_blank" rel="noopener noreferrer">Cloudflare Pages 官方 Limits 與免費額度文件</a> — <span>https://developers.cloudflare.com/pages/platform/limits/</span></li>
+            <li><a href="https://developers.cloudflare.com/pages/configuration/custom-domains/" target="_blank" rel="noopener noreferrer">Cloudflare Pages 官方自訂網域設定文件</a> — <span>https://developers.cloudflare.com/pages/configuration/custom-domains/</span></li>
+            <li><a href="https://kit.com/pricing" target="_blank" rel="noopener noreferrer">Kit 官方定價方案頁</a> — <span>https://kit.com/pricing</span></li>
+            <li><a href="https://help.kit.com/en/articles/16627071-the-kit-free-plan" target="_blank" rel="noopener noreferrer">Kit Help Center：The Kit Free Plan 官方說明</a> — <span>https://help.kit.com/en/articles/16627071-the-kit-free-plan</span></li>
+          </ul>
+          <div class="disclaimer-box">
+            免責提醒：本頁所列工具價格、免費額度與方案限制均依「查證日期：2026-12-23」當日公開官方頁面整理。各平台可能隨時調整定價與免費額度，正式導入或付費前請以各服務官方最新公告為準。
+          </div>
+        </section>
+
+        <section class="subscribe-card subscribe-card-dark" aria-label="免費訂閱每週精選電子報">
+          <div class="subscribe-copy">
+            <h2>免費訂閱每週精選：3 條非工程師 AI 工作流</h2>
+            <p>每週精選 3 條實測可落地的低成本自動化流程、2026 工具額度異動提醒與一鍵複製範本，幫一人事業把時間留給高價值工作。</p>
+          </div>
+          <div class="kit-embed-slot">
+            <script async data-uid="86ac30884e" src="https://soloflowai.kit.com/86ac30884e/index.js"></script>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="/">SoloFlow AI</a>
+          <p>專為一人公司、自由工作者、微電商與創作者打造的實戰型 AI 工作流目錄。不寫程式也能照步驟落地，每篇皆附 2026 工具成本查證與一鍵複製範本。</p>
+        </div>
+        <div class="footer-col">
+          <h3>工作流分類</h3>
+          <ul class="footer-links">
+            <li><a href="/category/content-newsletter/">內容與電子報自動化</a></li>
+            <li><a href="/category/video-social/">社群短影音與多平台分發</a></li>
+            <li><a href="/category/ops-admin/">客服信件、預約與行政省時</a></li>
+            <li><a href="/category/web-research/">零成本個人網站與研究監控</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>語言與站內資源</h3>
+          <ul class="footer-links">
+            <li><a href="/">繁體中文首頁</a></li>
+            <li><a href="/en/">English Directory</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SoloFlow AI. 專為一人事業打造的實用自動化指南。</span>
+        <span>工具價格與額度皆依查證日整理，實際以各官方最新公告為準。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

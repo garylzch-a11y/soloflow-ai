@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自由工作者信箱自動分類、報價／交期回覆草稿與待辦提醒｜SoloFlow AI 一人事業 AI 工作流實戰目錄</title>
+  <meta name="description" content="用 Gmail、Make.com、Notion 與 Calendly 免費方案，幫自由工作者自動分類詢價信、建立報價與交期回覆草稿並同步待辦，含 2026 成本查證。">
+  <meta name="last-verified" content="2026-12-23">
+
+  <!-- Default domain: https://soloflow-ai.pages.dev (batch-replace across HTML, robots.txt & sitemap.xml if Cloudflare assigns another subdomain) -->
+  <link rel="canonical" href="https://soloflow-ai.pages.dev/workflows/freelancer-inbox-triage-replies/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://soloflow-ai.pages.dev/workflows/freelancer-inbox-triage-replies/">
+  <link rel="alternate" hreflang="en" href="https://soloflow-ai.pages.dev/en/workflows/freelancer-inbox-triage-replies/">
+  <link rel="alternate" hreflang="x-default" href="https://soloflow-ai.pages.dev/workflows/freelancer-inbox-triage-replies/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SoloFlow AI">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="自由工作者信箱自動分類、報價／交期回覆草稿與待辦提醒｜SoloFlow AI 一人事業 AI 工作流實戰目錄">
+  <meta property="og:description" content="用 Gmail、Make.com、Notion 與 Calendly 免費方案，幫自由工作者自動分類詢價信、建立報價與交期回覆草稿並同步待辦，含 2026 成本查證。">
+  <meta property="og:url" content="https://soloflow-ai.pages.dev/workflows/freelancer-inbox-triage-replies/">
+  <!-- Reserved for cover image: <meta property="og:image" content="https://soloflow-ai.pages.dev/assets/og-cover.png"> -->
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="自由工作者信箱自動分類、報價／交期回覆草稿與待辦提醒｜SoloFlow AI 一人事業 AI 工作流實戰目錄">
+  <meta name="twitter:description" content="用 Gmail、Make.com、Notion 與 Calendly 免費方案，幫自由工作者自動分類詢價信、建立報價與交期回覆草稿並同步待辦，含 2026 成本查證。">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "自由工作者信箱自動分類、報價／交期回覆草稿與待辦提醒",
+    "description": "用 Gmail、Make.com、Notion 與 Calendly 免費方案，幫自由工作者自動分類詢價信、建立報價與交期回覆草稿並同步待辦，含 2026 成本查證。",
+    "inLanguage": "zh-Hant",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "建立 4 個 Gmail 標籤並先用原生篩選器過濾雜訊",
+        "text": "在 Gmail 新增「01-新案詢價」「02-進行中專案」「03-帳務發票」「04-待回覆確認」四個標籤，並利用 Gmail 內建篩選器把帳單通知與訂閱電子報直接略過收件匣，只把真人來信留給後續流程。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "準備一份單頁「接案 FAQ 與報價區間對照表」",
+        "text": "在 Notion 寫好一頁自己的核心規則：主力服務項目、起始報價區間、目前最快可排程週次、需要客戶提供的 3 個基本資訊，以及你的 Calendly 免費預約連結。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "在 Make.com 建立新信分流與待辦寫入情境",
+        "text": "設定 Make 情境每 15～30 分鐘檢查主收件匣未讀信件，透過 Filter 判斷主旨或內文是否包含「報價、合作、詢問、交期、檔期」等詞彙，符合條件就自動貼上「01-新案詢價」標籤並在 Notion 詢價表新增一筆待辦。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "自動建立 Gmail 回覆草稿（嚴格限制為 Create a Draft）",
+        "text": "在 Make 同一流程末端加上「Gmail — Create a Draft」模組，套用你的標準詢價回覆結構（感謝來信＋請對方補充需求三題＋附上 Calendly 15 分鐘預約連結），若遇特殊客製需求則標記人工撰寫。"
+      },
+      {
+        "@type": "HowToStep",
+        "position": 5,
+        "name": "建立每日兩次批次清草稿節奏",
+        "text": "每天固定在上午 11:30 與下午 16:30 打開 Gmail「草稿」資料夾，花 10 分鐘核對客戶需求、填入準確報價區間與檔期後寄出，其餘時間安心關閉信箱通知。"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "zh-Hant",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "使用個人免費 Gmail 帳號也能接 Make.com 嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "可以，不過 Google 對個人免費 Gmail 與第三方自動化工具的授權驗證較嚴格，設定 Make 的 Gmail 連線時須依 Make 官方教學完成 OAuth 權限授權；若已使用 Google Workspace 商務信箱則連線更直接穩定。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼建議用 Notion Free 或 Google Sheets 紀錄待辦，而不是只看信箱？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "信箱很容易被新信往下洗掉，導致忘記追蹤報價後三天未回覆的潛在客戶。同步寫入一張簡單的追蹤表（客戶名稱、收件日、狀態、預計追蹤日），成交率與準時交件率都會明顯提升。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Calendly 免費方案夠自由工作者用嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依 2026-12-23 查證 Calendly 官方定價頁，Free 方案永久免費提供 1 種事件類型、1 個行事曆連線與不限次數一對一預約，對單一核心諮詢或合作初談相當夠用。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          SoloFlow AI
+          <span class="brand-sub">一人事業 AI 工作流實戰目錄</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主導覽列">
+        <a class="nav-link" href="/">全部工作流</a>
+        <a class="nav-link" href="/category/content-newsletter/">內容與電子報</a>
+        <a class="nav-link" href="/category/video-social/">短影音與社群</a>
+        <a class="nav-link is-active" href="/category/ops-admin/">客服與行政</a>
+        <a class="nav-link" href="/category/web-research/">網站與監控</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="語系切換">
+          <span class="lang-current" aria-current="page">繁中</span>
+          <a href="/en/workflows/freelancer-inbox-triage-replies/" lang="en" hreflang="en">EN</a>
+        </div>
+        <button id="mobile-menu-toggle" class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav-drawer" class="mobile-nav" aria-label="行動版選單">
+      <ul class="mobile-nav-list">
+        <li><a class="" href="/">全部工作流</a></li>
+        <li><a class="" href="/category/content-newsletter/">內容與電子報自動化</a></li>
+        <li><a class="" href="/category/video-social/">社群短影音與多平台分發</a></li>
+        <li><a class="is-active" href="/category/ops-admin/">客服信件、預約與行政省時</a></li>
+        <li><a class="" href="/category/web-research/">零成本個人網站與研究監控</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="workflow-header">
+      <div class="container-narrow">
+        <nav class="breadcrumb" aria-label="麵包屑導覽">
+          <a href="/">首頁</a>
+          <span aria-hidden="true">/</span>
+          <a href="/category/ops-admin/">客服信件、預約與行政省時</a>
+          <span aria-hidden="true">/</span>
+          <span>信箱自動分類與報價回覆草稿</span>
+        </nav>
+        <h1>自由工作者信箱自動分類、報價／交期回覆草稿與待辦提醒</h1>
+        <p class="workflow-summary">自動將新案詢價、專案進度與帳務信件分流打標籤，同步寫入待辦表，並依你的標準報價單預先起草 Gmail 回覆草稿與預約連結，絕不誤寄。</p>
+        <div class="meta-strip">
+          <span class="badge badge-cat">客服信件、預約與行政省時</span>
+          <span class="badge badge-free">起步月費 $0 起</span>
+          <span class="badge badge-neutral">估計省時：每週 2–4 小時</span>
+          <span class="badge badge-neutral">last_verified: 2026-12-23</span>
+        </div>
+      </div>
+    </section>
+
+    <article class="article-body">
+      <div class="container-narrow">
+        <section class="wf-section" data-section="pain-time">
+          <h2>1. 解決痛點、適合對象與估計省時</h2>
+          <p>一人公司與接案工作者最容易被「零碎信件」切斷深度工作：客戶問報價區間、問最快交期、確認開會時間，每一封都在重複打類似內容；但一忙起來又容易漏回重要潛在案主。這條流程幫你自動分流、建好待辦並起草標準回覆，你只需每天固定兩個時段批次審核寄出。</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <span class="info-label">適合對象</span>
+              <div class="info-value">自由工作者、獨立設計師／顧問、一人工作室、小型接案與微電商客服</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">估計省時區間</span>
+              <div class="info-value">每週約 2～4 小時（以每日處理 15～40 封來信與重複詢價／排程往返估算）</div>
+            </div>
+            <div class="info-box">
+              <span class="info-label">人工把關重點</span>
+              <div class="info-value">自動化只建立「Gmail 草稿」並標記待辦，絕不自動送出報價金額或交期承諾；所有對外信件皆須你人工審核後按下寄送。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wf-section" data-section="tools-cost">
+          <h2>2. 工具清單與 2026 成本拆解表</h2>
+          <p>以下費用與免費額度依各工具官方定價頁查證（查證日期：2026-12-23）；無法直接確認之區域價格或浮動額度皆明確標註「待確認／請以官方最新頁為準」。</p>
+          <div class="table-wrap">
+            <table class="cost-table">
+              <thead>
+                <tr>
+                  <th>工具名稱</th>
+                  <th>在流程中的角色</th>
+                  <th>免費方案額度</th>
+                  <th>進階付費參考（2026）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Gmail / Google Workspace</strong></td>
+                  <td>收發信件、原生篩選降噪、標籤分類與存放回覆草稿</td>
+                  <td>個人 Gmail 帳號 $0/月</td>
+                  <td>Google Workspace Business Starter（自有網域）：年約 $7 USD/使用者/月、彈性方案 $8.40 USD/使用者/月</td>
+                </tr>
+                <tr>
+                  <td><strong>Make.com</strong></td>
+                  <td>依關鍵字自動貼標籤、建立 Notion 待辦與 Gmail 草稿</td>
+                  <td>Free $0/月：每月 1,000 credits、最多 2 個啟用情境、最短 15 分鐘排程</td>
+                  <td>Core 年繳起價約 $12/月（10,000 credits 級距；月繳費率以官方計價器為準）</td>
+                </tr>
+                <tr>
+                  <td><strong>Notion（或 Google Sheets）</strong></td>
+                  <td>集中追蹤客戶詢價狀態、交期與追蹤提醒</td>
+                  <td>Notion Free $0/月：個人使用、基礎資料庫與表單、單檔上傳上限 5 MB、總儲存空間 512 MB、7 天版本紀錄</td>
+                  <td>Notion Plus：$10/席/月（年繳／月繳細節請以官方最新頁為準）</td>
+                </tr>
+                <tr>
+                  <td><strong>Calendly</strong></td>
+                  <td>讓潛在客戶直接挑時段預約 15 分鐘需求初談</td>
+                  <td>Free $0/月（永久免費）：1 種事件類型、連接 1 個行事曆、不限次數一對一預約</td>
+                  <td>Standard Plus（含 Notetaker）年繳 $18/席/月（純 Standard 方案價格待確認／請以官方最新頁為準）</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude 或 ChatGPT</strong></td>
+                  <td>撰寫與優化標準報價／交期 FAQ 範本或潤飾複雜回覆</td>
+                  <td>Free $0/月：動態用量上限（確切次數待確認／請以官方最新頁為準）</td>
+                  <td>Claude Pro 月繳 $20/月（年繳 $17/月）；ChatGPT Plus 月繳 $20/月</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="verified-note">查證日期：2026-12-23｜起步固定月費估計：$0/月（個人 Gmail + Make Free + Notion Free + Calendly Free）；若需自有網域商務信箱，Google Workspace Business Starter 約 $7～$8.40 USD/月起</p>
+        </section>
+
+        <section class="wf-section" data-section="steps">
+          <h2>3. 白話操作步驟（免寫程式）</h2>
+          <ol class="step-list">
+            <li>
+              <span class="step-title">建立 4 個 Gmail 標籤並先用原生篩選器過濾雜訊</span>
+              在 Gmail 新增「01-新案詢價」「02-進行中專案」「03-帳務發票」「04-待回覆確認」四個標籤，並利用 Gmail 內建篩選器把帳單通知與訂閱電子報直接略過收件匣，只把真人來信留給後續流程。
+            </li>
+            <li>
+              <span class="step-title">準備一份單頁「接案 FAQ 與報價區間對照表」</span>
+              在 Notion 寫好一頁自己的核心規則：主力服務項目、起始報價區間、目前最快可排程週次、需要客戶提供的 3 個基本資訊，以及你的 Calendly 免費預約連結。
+            </li>
+            <li>
+              <span class="step-title">在 Make.com 建立新信分流與待辦寫入情境</span>
+              設定 Make 情境每 15～30 分鐘檢查主收件匣未讀信件，透過 Filter 判斷主旨或內文是否包含「報價、合作、詢問、交期、檔期」等詞彙，符合條件就自動貼上「01-新案詢價」標籤並在 Notion 詢價表新增一筆待辦。
+            </li>
+            <li>
+              <span class="step-title">自動建立 Gmail 回覆草稿（嚴格限制為 Create a Draft）</span>
+              在 Make 同一流程末端加上「Gmail — Create a Draft」模組，套用你的標準詢價回覆結構（感謝來信＋請對方補充需求三題＋附上 Calendly 15 分鐘預約連結），若遇特殊客製需求則標記人工撰寫。
+            </li>
+            <li>
+              <span class="step-title">建立每日兩次批次清草稿節奏</span>
+              每天固定在上午 11:30 與下午 16:30 打開 Gmail「草稿」資料夾，花 10 分鐘核對客戶需求、填入準確報價區間與檔期後寄出，其餘時間安心關閉信箱通知。
+            </li>
+          </ol>
+        </section>
+
+        <section class="wf-section" data-section="pitfalls">
+          <h2>4. 常見踩雷與真實限制</h2>
+          <ul class="pitfall-list">
+            <li>
+              <strong>絕對不要把流程改成自動寄出（Send an Email）</strong>
+              關鍵字比對與 AI 都可能誤判客訴、緊急修改或特殊合約條件；只建草稿能保留 90% 的省時效果，同時把商譽與報價錯誤風險降到零。
+            </li>
+            <li>
+              <strong>垃圾信與通知信會迅速吃光 Make.com 免費額度</strong>
+              Make 免費版每月 1,000 credits、最短檢查間隔 15 分鐘。務必先靠 Gmail 原生篩選規則只監看特定標籤或排除 noreply 寄件者，才不會把額度浪費在行銷廣告信上。
+            </li>
+            <li>
+              <strong>Calendly 免費版僅支援 1 種會議類型與 1 個行事曆同步</strong>
+              如果你同時有私人與工作兩個行事曆，免費版無法跨帳號防撞期；建議將所有對外承諾時段統一記錄在同一個主行事曆，並把免費事件固定設為「15 分鐘合作初談」。
+            </li>
+          </ul>
+        </section>
+
+        <section class="wf-section" data-section="blueprint">
+          <h2>5. 可直接複製的流程規格／啟動範本</h2>
+          <p>點選右側「一鍵複製」即可貼入你的筆記、Make 模組或 AI 對話視窗，把中括號欄位換成自己的情境馬上啟用。</p>
+          <div class="blueprint-box">
+            <div class="blueprint-bar">
+              <span>報價／交期草稿規則與回覆範本（可直接複製貼入 Notion 與 Make 模組）</span>
+              <button class="copy-btn" type="button" data-copy-target="blueprint-code" data-label-default="一鍵複製" data-label-copied="已複製！">一鍵複製</button>
+            </div>
+            <pre id="blueprint-code" class="blueprint-pre">【Gmail 分流關鍵字參考】
+- 01-新案詢價：報價、預算、合作、詢問、檔期、估價、專案委託
+- 02-進行中專案：修改、回饋、確認版、交件、進度、排程
+- 03-帳務發票：發票、請款、匯款、對帳、報帳、收據
+
+【標準詢價回覆草稿範本（貼入 Gmail Create a Draft）】
+主旨：Re: {{原始主旨}}
+
+{{寄件人稱呼}} 您好，
+
+感謝您的來信與詢問！目前我們最快可排入製作的檔期約在 [填入最快可開始週次]，為了提供您更準確的報價與時程規劃，方便先請您補充以下 3 項資訊嗎？
+
+1. 預計完成的項目範圍與主要目標：
+2. 理想的交付時間或上線日期：
+3. 大致預算區間（或希望先參考的方案層級）：
+
+如果您方便直接口頭對焦，也可以點選下方連結預約 15 分鐘免費線上初談：
+[貼上你的 Calendly 預約連結]
+
+收到您的補充後，我會在 1 個工作天內提供正式書面報價與排程表。祝順心！
+
+[你的姓名／工作室名稱]
+
+【AI 輔助客製草稿提示（遇複雜來信時手動貼入 Claude / ChatGPT）】
+請根據上方我的「接案 FAQ 單頁」與以下客戶來信，起草一封 180 字內、語氣專業親切的繁體中文回覆草稿。
+規則：不可自行承諾超出 FAQ 範圍的折扣或交期；資訊不足處以「[待人工確認]」標記。</pre>
+          </div>
+
+          <h3>常見問題（FAQ）</h3>
+          <div class="faq-list">
+            <div class="faq-item">
+              <h3>使用個人免費 Gmail 帳號也能接 Make.com 嗎？</h3>
+              <p>可以，不過 Google 對個人免費 Gmail 與第三方自動化工具的授權驗證較嚴格，設定 Make 的 Gmail 連線時須依 Make 官方教學完成 OAuth 權限授權；若已使用 Google Workspace 商務信箱則連線更直接穩定。</p>
+            </div>
+            <div class="faq-item">
+              <h3>為什麼建議用 Notion Free 或 Google Sheets 紀錄待辦，而不是只看信箱？</h3>
+              <p>信箱很容易被新信往下洗掉，導致忘記追蹤報價後三天未回覆的潛在客戶。同步寫入一張簡單的追蹤表（客戶名稱、收件日、狀態、預計追蹤日），成交率與準時交件率都會明顯提升。</p>
+            </div>
+            <div class="faq-item">
+              <h3>Calendly 免費方案夠自由工作者用嗎？</h3>
+              <p>依 2026-12-23 查證 Calendly 官方定價頁，Free 方案永久免費提供 1 種事件類型、1 個行事曆連線與不限次數一對一預約，對單一核心諮詢或合作初談相當夠用。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="wf-section" data-section="sources">
+          <h2>6. 原始公開參考來源與免責提醒</h2>
+          <ul class="source-list">
+            <li><a href="https://workspace.google.com/pricing" target="_blank" rel="noopener noreferrer">Google Workspace 官方定價頁</a> — <span>https://workspace.google.com/pricing</span></li>
+            <li><a href="https://knowledge.workspace.google.com/admin/billing/understand-google-workspace-bills-and-charges" target="_blank" rel="noopener noreferrer">Google Workspace 官方方案月費與年約說明</a> — <span>https://knowledge.workspace.google.com/admin/billing/understand-google-workspace-bills-and-charges</span></li>
+            <li><a href="https://www.make.com/pricing" target="_blank" rel="noopener noreferrer">Make.com 官方定價與免費額度頁</a> — <span>https://www.make.com/pricing</span></li>
+            <li><a href="https://www.notion.com/pricing" target="_blank" rel="noopener noreferrer">Notion 官方定價與免費空間額度頁</a> — <span>https://www.notion.com/pricing</span></li>
+            <li><a href="https://calendly.com/pricing" target="_blank" rel="noopener noreferrer">Calendly 官方定價與免費方案說明</a> — <span>https://calendly.com/pricing</span></li>
+          </ul>
+          <div class="disclaimer-box">
+            免責提醒：本頁所列工具價格、免費額度與方案限制均依「查證日期：2026-12-23」當日公開官方頁面整理。各平台可能隨時調整定價與免費額度，正式導入或付費前請以各服務官方最新公告為準。
+          </div>
+        </section>
+
+        <section class="subscribe-card subscribe-card-dark" aria-label="免費訂閱每週精選電子報">
+          <div class="subscribe-copy">
+            <h2>免費訂閱每週精選：3 條非工程師 AI 工作流</h2>
+            <p>每週精選 3 條實測可落地的低成本自動化流程、2026 工具額度異動提醒與一鍵複製範本，幫一人事業把時間留給高價值工作。</p>
+          </div>
+          <div class="kit-embed-slot">
+            <script async data-uid="86ac30884e" src="https://soloflowai.kit.com/86ac30884e/index.js"></script>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="/">SoloFlow AI</a>
+          <p>專為一人公司、自由工作者、微電商與創作者打造的實戰型 AI 工作流目錄。不寫程式也能照步驟落地，每篇皆附 2026 工具成本查證與一鍵複製範本。</p>
+        </div>
+        <div class="footer-col">
+          <h3>工作流分類</h3>
+          <ul class="footer-links">
+            <li><a href="/category/content-newsletter/">內容與電子報自動化</a></li>
+            <li><a href="/category/video-social/">社群短影音與多平台分發</a></li>
+            <li><a href="/category/ops-admin/">客服信件、預約與行政省時</a></li>
+            <li><a href="/category/web-research/">零成本個人網站與研究監控</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>語言與站內資源</h3>
+          <ul class="footer-links">
+            <li><a href="/">繁體中文首頁</a></li>
+            <li><a href="/en/">English Directory</a></li>
+            <li><a href="/sitemap.xml">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SoloFlow AI. 專為一人事業打造的實用自動化指南。</span>
+        <span>工具價格與額度皆依查證日整理，實際以各官方最新公告為準。</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
