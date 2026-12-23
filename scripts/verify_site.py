@@ -29,6 +29,7 @@ REQUIRED_SECTIONS = {
 BANNED_TOPICS = [
     "設備租賃",
     "融資租賃",
+    "融資借貸",
     "美甲",
     "equipment leasing",
     "nail salon",
