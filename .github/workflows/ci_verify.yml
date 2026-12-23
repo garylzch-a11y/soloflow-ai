@@ -1,4 +1,4 @@
-name: CI Verify (Inner Loop Trust Pyramid)
+name: CI Verify (Inner Loop Trust Pyramid — Strict)
 
 on:
   push:
@@ -26,16 +26,16 @@ jobs:
       - name: Layer 2 — Static SEO, security, Kit & link verification
         run: python3 scripts/verify_site.py
 
-      - name: Layer 2 — Deterministic codebase rules check
-        run: python3 scripts/check_codebase_rules.py --warn-existing
+      - name: Layer 2 — Deterministic codebase rules check (STRICT)
+        run: python3 scripts/check_codebase_rules.py
 
       - name: Layer 3 — Install Playwright for real-browser check
         run: |
           python3 -m pip install --quiet playwright
           python3 -m playwright install chromium
 
-      - name: Layer 3 — Real browser contrast, 1280x800 & 375x812 verification
-        run: python3 scripts/verify_browser.py --warn-contrast --out-dir /tmp/soloflow-screenshots
+      - name: Layer 3 — Real browser contrast, 1280x800 & 375x812 verification (STRICT)
+        run: python3 scripts/verify_browser.py --out-dir /tmp/soloflow-screenshots
 
       - name: Upload full-page screenshot evidence artifact
         if: always()
